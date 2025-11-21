@@ -1,0 +1,205 @@
+syntax = "proto3";
+
+package fakegrpc;
+option go_package = "my-monolith/internal/modules/fakegrpc";
+
+import "google/protobuf/timestamp.proto";
+
+// ============================================================================
+// User Service - Complete user management via gRPC
+// ============================================================================
+
+service UserService {
+  // GetUser retrieves a single user by ID
+  rpc GetUser(GetUserRequest) returns (UserResponse);
+  
+  // ListUsers returns paginated list of users with optional search
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+  
+  // CreateUser creates a new user
+  rpc CreateUser(CreateUserRequest) returns (UserResponse);
+  
+  // UpdateUser updates an existing user (partial update)
+  rpc UpdateUser(UpdateUserRequest) returns (UserResponse);
+  
+  // DeleteUser soft-deletes a user
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+  
+  // StreamUsers streams users (server-side streaming)
+  rpc StreamUsers(StreamUsersRequest) returns (stream UserResponse);
+}
+
+// Request: Get user by ID
+message GetUserRequest {
+  string id = 1; // UUID as string
+}
+
+// Request: List users with pagination and search
+message ListUsersRequest {
+  int32 page = 1;       // Page number (1-based)
+  int32 page_size = 2;  // Items per page
+  string search = 3;    // Search query (email, first_name, last_name)
+}
+
+// Request: Create new user
+message CreateUserRequest {
+  string email = 1;      // Required, unique
+  string first_name = 2;
+  string last_name = 3;
+  string avatar_url = 4;
+}
+
+// Request: Update existing user
+message UpdateUserRequest {
+  string id = 1;                  // Required, UUID as string
+  optional string email = 2;      // Optional fields for partial update
+  optional string first_name = 3;
+  optional string last_name = 4;
+  optional string avatar_url = 5;
+}
+
+// Request: Delete user
+message DeleteUserRequest {
+  string id = 1; // UUID as string
+}
+
+// Request: Stream users
+message StreamUsersRequest {
+  int32 limit = 1; // Max users to stream (default 100, max 1000)
+}
+
+// Response: Single user
+message UserResponse {
+  string id = 1;
+  string email = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string avatar_url = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+  repeated string roles = 8; // User's role names
+}
+
+// Response: List of users with pagination metadata
+message ListUsersResponse {
+  repeated UserResponse users = 1;
+  int64 total = 2;      // Total count of users (all pages)
+  int32 page = 3;       // Current page
+  int32 page_size = 4;  // Items per page
+}
+
+// Response: Delete confirmation
+message DeleteUserResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// ============================================================================
+// Post Service - Blog post management via gRPC
+// ============================================================================
+
+service PostService {
+  // GetPost retrieves a single post by ID
+  rpc GetPost(GetPostRequest) returns (PostResponse);
+  
+  // ListPosts returns paginated list of posts with filters
+  rpc ListPosts(ListPostsRequest) returns (ListPostsResponse);
+  
+  // CreatePost creates a new blog post
+  rpc CreatePost(CreatePostRequest) returns (PostResponse);
+  
+  // UpdatePost updates an existing post (partial update)
+  rpc UpdatePost(UpdatePostRequest) returns (PostResponse);
+  
+  // DeletePost soft-deletes a post
+  rpc DeletePost(DeletePostRequest) returns (DeletePostResponse);
+  
+  // StreamPosts streams posts (server-side streaming)
+  rpc StreamPosts(StreamPostsRequest) returns (stream PostResponse);
+}
+
+// Request: Get post by ID
+message GetPostRequest {
+  string id = 1; // UUID as string
+}
+
+// Request: List posts with pagination and filters
+message ListPostsRequest {
+  int32 page = 1;       // Page number (1-based)
+  int32 page_size = 2;  // Items per page
+  string status = 3;    // Filter by status: draft, published, archived
+  string author_id = 4; // Filter by author UUID
+}
+
+// Request: Create new post
+message CreatePostRequest {
+  string title = 1;           // Required
+  string content = 2;         // Required
+  string excerpt = 3;         // Short description
+  string status = 4;          // draft, published, archived
+  string author_id = 5;       // Required, UUID as string
+  repeated string tags = 6;   // List of tags
+  string featured_image = 7;  // URL to image
+}
+
+// Request: Update existing post
+message UpdatePostRequest {
+  string id = 1;                     // Required, UUID as string
+  optional string title = 2;         // Optional fields for partial update
+  optional string content = 3;
+  optional string excerpt = 4;
+  optional string status = 5;
+  repeated string tags = 6;          // Replace all tags
+  optional string featured_image = 7;
+}
+
+// Request: Delete post
+message DeletePostRequest {
+  string id = 1; // UUID as string
+}
+
+// Request: Stream posts
+message StreamPostsRequest {
+  int32 limit = 1;  // Max posts to stream (default 100, max 1000)
+  string status = 2; // Filter by status
+}
+
+// Response: Single post
+message PostResponse {
+  string id = 1;
+  string title = 2;
+  string slug = 3;              // Auto-generated URL-friendly version of title
+  string content = 4;
+  string excerpt = 5;
+  string status = 6;            // draft, published, archived
+  string published_at = 7;      // RFC3339 format (nullable)
+  AuthorInfo author = 8;        // Nested author information
+  repeated string tags = 9;     // List of tags
+  int32 view_count = 10;
+  string featured_image = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+}
+
+// Nested message: Author information
+message AuthorInfo {
+  string id = 1;
+  string email = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string avatar_url = 5;
+}
+
+// Response: List of posts with pagination metadata
+message ListPostsResponse {
+  repeated PostResponse posts = 1;
+  int64 total = 2;      // Total count of posts (all pages)
+  int32 page = 3;       // Current page
+  int32 page_size = 4;  // Items per page
+}
+
+// Response: Delete confirmation
+message DeletePostResponse {
+  bool success = 1;
+  string message = 2;
+}

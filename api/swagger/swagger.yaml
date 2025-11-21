@@ -1,0 +1,1702 @@
+basePath: /api/v1
+definitions:
+  internal_modules_admin.AssignPermissionsRequest:
+    properties:
+      permission_ids:
+        items:
+          type: string
+        minItems: 1
+        type: array
+    required:
+    - permission_ids
+    type: object
+  internal_modules_admin.AssignRolesRequest:
+    properties:
+      role_ids:
+        items:
+          type: string
+        minItems: 1
+        type: array
+    required:
+    - role_ids
+    type: object
+  internal_modules_admin.CreatePermissionRequest:
+    properties:
+      description:
+        maxLength: 255
+        type: string
+      name:
+        maxLength: 100
+        minLength: 3
+        type: string
+    required:
+    - name
+    type: object
+  internal_modules_admin.CreateRoleRequest:
+    properties:
+      description:
+        maxLength: 255
+        type: string
+      name:
+        maxLength: 50
+        minLength: 2
+        type: string
+    required:
+    - name
+    type: object
+  internal_modules_admin.DashboardResponse:
+    properties:
+      recent_users:
+        items:
+          $ref: '#/definitions/internal_modules_admin.UserSummary'
+        type: array
+      system_stats:
+        additionalProperties:
+          format: int64
+          type: integer
+        type: object
+      total_permissions:
+        type: integer
+      total_roles:
+        type: integer
+      total_users:
+        type: integer
+    type: object
+  internal_modules_admin.PermissionResponse:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      role_count:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  internal_modules_admin.PermissionSummary:
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  internal_modules_admin.RoleResponse:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      permissions:
+        items:
+          $ref: '#/definitions/internal_modules_admin.PermissionSummary'
+        type: array
+      updated_at:
+        type: string
+      user_count:
+        type: integer
+    type: object
+  internal_modules_admin.UpdatePermissionRequest:
+    properties:
+      description:
+        maxLength: 255
+        type: string
+      name:
+        maxLength: 100
+        minLength: 3
+        type: string
+    type: object
+  internal_modules_admin.UpdateRoleRequest:
+    properties:
+      description:
+        maxLength: 255
+        type: string
+      name:
+        maxLength: 50
+        minLength: 2
+        type: string
+    type: object
+  internal_modules_admin.UpdateUserRequest:
+    properties:
+      avatar_url:
+        type: string
+      email:
+        type: string
+      first_name:
+        maxLength: 100
+        minLength: 1
+        type: string
+      last_name:
+        maxLength: 100
+        minLength: 1
+        type: string
+    type: object
+  internal_modules_admin.UserDetailResponse:
+    properties:
+      avatar_url:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: string
+      keycloak_id:
+        type: string
+      last_name:
+        type: string
+      permissions:
+        items:
+          $ref: '#/definitions/internal_modules_admin.PermissionSummary'
+        type: array
+      roles:
+        items:
+          $ref: '#/definitions/internal_modules_admin.RoleResponse'
+        type: array
+      updated_at:
+        type: string
+    type: object
+  internal_modules_admin.UserListResponse:
+    properties:
+      avatar_url:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: string
+      last_name:
+        type: string
+      roles:
+        items:
+          type: string
+        type: array
+      updated_at:
+        type: string
+    type: object
+  internal_modules_admin.UserSummary:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: string
+      last_name:
+        type: string
+    type: object
+  internal_modules_guest.ConvertGuestRequest:
+    properties:
+      session_id:
+        type: string
+    required:
+    - session_id
+    type: object
+  internal_modules_guest.GuestTokenResponse:
+    properties:
+      expires_at:
+        type: string
+      message:
+        type: string
+      session_id:
+        type: string
+      token:
+        type: string
+    type: object
+  internal_modules_user.AvatarUploadResponse:
+    properties:
+      avatar_url:
+        type: string
+      message:
+        type: string
+    type: object
+  internal_modules_user.UpdateProfileRequest:
+    properties:
+      avatar_url:
+        type: string
+      first_name:
+        maxLength: 100
+        minLength: 1
+        type: string
+      last_name:
+        maxLength: 100
+        minLength: 1
+        type: string
+    type: object
+  internal_modules_user.UserProfileResponse:
+    properties:
+      avatar_url:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: string
+      last_name:
+        type: string
+      roles:
+        items:
+          type: string
+        type: array
+      updated_at:
+        type: string
+    type: object
+  my-monolith_pkg_httperr.ErrorResponse:
+    properties:
+      code:
+        description: Application-specific error code
+        type: string
+      details:
+        additionalProperties: true
+        description: Additional error details
+        type: object
+      error:
+        description: HTTP status text (e.g., "Bad Request")
+        type: string
+      message:
+        description: Human-readable error message
+        type: string
+      request_id:
+        description: Request ID for tracing
+        type: string
+      validation:
+        description: Validation errors
+        items:
+          $ref: '#/definitions/my-monolith_pkg_httperr.ValidationError'
+        type: array
+    type: object
+  my-monolith_pkg_httperr.ValidationError:
+    properties:
+      field:
+        description: Field name that failed validation
+        type: string
+      message:
+        description: Human-readable error message
+        type: string
+      tag:
+        description: Validation tag that failed (e.g., "required", "email")
+        type: string
+      value:
+        description: The value that failed (careful with sensitive data)
+        type: string
+    type: object
+  my-monolith_pkg_jsonutil.ListResponse:
+    properties:
+      count:
+        type: integer
+      data: {}
+      request_id:
+        type: string
+      success:
+        type: boolean
+    type: object
+  my-monolith_pkg_jsonutil.MessageResponse:
+    properties:
+      message:
+        type: string
+      request_id:
+        type: string
+      success:
+        type: boolean
+    type: object
+  my-monolith_pkg_jsonutil.PaginatedResponse:
+    properties:
+      data: {}
+      pagination:
+        $ref: '#/definitions/my-monolith_pkg_jsonutil.Pagination'
+      request_id:
+        type: string
+      success:
+        type: boolean
+    type: object
+  my-monolith_pkg_jsonutil.Pagination:
+    properties:
+      has_next:
+        type: boolean
+      has_prev:
+        type: boolean
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total_items:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  my-monolith_pkg_jsonutil.SuccessResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      request_id:
+        type: string
+      success:
+        type: boolean
+    type: object
+host: api.localhost
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+    url: http://www.example.com/support
+  description: A comprehensive monolithic API with user management, RBAC, guest sessions,
+    and more.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: My Monolith API
+  version: "1.0"
+paths:
+  /admin/dashboard:
+    get:
+      consumes:
+      - application/json
+      description: Get admin dashboard with statistics and metrics
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_admin.DashboardResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Admin Dashboard
+      tags:
+      - admin
+  /admin/permissions:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all permissions in the system (admin only)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.ListResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_modules_admin.PermissionResponse'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List All Permissions
+      tags:
+      - admin
+    post:
+      consumes:
+      - application/json
+      description: Create a new permission in the system (admin only)
+      parameters:
+      - description: Permission creation data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_admin.CreatePermissionRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_admin.PermissionResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create New Permission
+      tags:
+      - admin
+  /admin/permissions/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a permission from the system (admin only, cannot delete
+        if in use)
+      parameters:
+      - description: Permission ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Permission
+      tags:
+      - admin
+    get:
+      consumes:
+      - application/json
+      description: Get detailed information about a specific permission (admin only)
+      parameters:
+      - description: Permission ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_admin.PermissionResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get Permission by ID
+      tags:
+      - admin
+    put:
+      consumes:
+      - application/json
+      description: Update an existing permission (admin only)
+      parameters:
+      - description: Permission ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Permission update data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_admin.UpdatePermissionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_admin.PermissionResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update Permission
+      tags:
+      - admin
+  /admin/roles:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all roles in the system (admin only)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.ListResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_modules_admin.RoleResponse'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List All Roles
+      tags:
+      - admin
+    post:
+      consumes:
+      - application/json
+      description: Create a new role in the system (admin only)
+      parameters:
+      - description: Role creation data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_admin.CreateRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_admin.RoleResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create New Role
+      tags:
+      - admin
+  /admin/roles/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a role from the system (admin only, cannot delete if in
+        use)
+      parameters:
+      - description: Role ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Role
+      tags:
+      - admin
+    get:
+      consumes:
+      - application/json
+      description: Get detailed information about a specific role (admin only)
+      parameters:
+      - description: Role ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_admin.RoleResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get Role by ID
+      tags:
+      - admin
+    put:
+      consumes:
+      - application/json
+      description: Update an existing role (admin only)
+      parameters:
+      - description: Role ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Role update data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_admin.UpdateRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_admin.RoleResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update Role
+      tags:
+      - admin
+  /admin/roles/{id}/permissions:
+    get:
+      consumes:
+      - application/json
+      description: Get all permissions assigned to a specific role (admin only)
+      parameters:
+      - description: Role ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_modules_admin.PermissionResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get Role Permissions
+      tags:
+      - admin
+    post:
+      consumes:
+      - application/json
+      description: Assign one or more permissions to a role (admin only)
+      parameters:
+      - description: Role ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Permission assignment data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_admin.AssignPermissionsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Assign Permissions to Role
+      tags:
+      - admin
+  /admin/roles/{id}/permissions/{permId}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove a specific permission from a role (admin only)
+      parameters:
+      - description: Role ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Permission ID (UUID)
+        in: path
+        name: permId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Remove Permission from Role
+      tags:
+      - admin
+  /admin/test-reload:
+    get:
+      consumes:
+      - application/json
+      description: This is a test endpoint to verify Swagger auto-reload works
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.MessageResponse'
+      security:
+      - BearerAuth: []
+      summary: Test Auto-Reload
+      tags:
+      - admin
+  /admin/users:
+    get:
+      consumes:
+      - application/json
+      description: Get a paginated list of all users in the system (admin only)
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.PaginatedResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_modules_admin.UserListResponse'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List All Users
+      tags:
+      - admin
+  /admin/users/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a user account (admin only, cannot delete self)
+      parameters:
+      - description: User ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete User
+      tags:
+      - admin
+    get:
+      consumes:
+      - application/json
+      description: Get detailed information about a specific user (admin only)
+      parameters:
+      - description: User ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_admin.UserDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get User by ID
+      tags:
+      - admin
+    put:
+      consumes:
+      - application/json
+      description: Update user information (admin only)
+      parameters:
+      - description: User ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: User update data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_admin.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_admin.UserDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update User
+      tags:
+      - admin
+  /admin/users/{id}/roles:
+    get:
+      consumes:
+      - application/json
+      description: Get all roles assigned to a specific user (admin only)
+      parameters:
+      - description: User ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_modules_admin.RoleResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get User Roles
+      tags:
+      - admin
+    post:
+      consumes:
+      - application/json
+      description: Assign one or more roles to a user (admin only)
+      parameters:
+      - description: User ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Role assignment data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_admin.AssignRolesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Assign Roles to User
+      tags:
+      - admin
+  /admin/users/{id}/roles/{roleId}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove a specific role from a user (admin only)
+      parameters:
+      - description: User ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Role ID (UUID)
+        in: path
+        name: roleId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Remove Role from User
+      tags:
+      - admin
+  /admin/users/search:
+    get:
+      consumes:
+      - application/json
+      description: Search for users by email or name (admin only)
+      parameters:
+      - description: Search query
+        in: query
+        name: q
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.ListResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_modules_admin.UserListResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Search Users
+      tags:
+      - admin
+  /guest/convert:
+    post:
+      consumes:
+      - application/json
+      description: Link a guest session to a newly registered user account
+      parameters:
+      - description: Conversion data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_guest.ConvertGuestRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Convert Guest to User
+      tags:
+      - guest
+  /guest/session:
+    get:
+      consumes:
+      - application/json
+      description: Get information about the current guest or authenticated user session
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - GuestAuth: []
+      summary: Get Guest Session
+      tags:
+      - guest
+  /guest/token:
+    post:
+      consumes:
+      - application/json
+      description: Generate a temporary guest session token for unauthenticated access
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_guest.GuestTokenResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      summary: Create Guest Token
+      tags:
+      - guest
+  /health:
+    get:
+      consumes:
+      - application/json
+      description: Check if all services are running and connected
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Health Check
+      tags:
+      - system
+  /ping:
+    get:
+      consumes:
+      - application/json
+      description: Simple ping endpoint to check if API is responsive
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Ping
+      tags:
+      - system
+  /public/content:
+    get:
+      consumes:
+      - application/json
+      description: Access public content (works for anyone - guest, authenticated,
+        or anonymous)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+      summary: Get Public Content
+      tags:
+      - public
+  /public/tracked:
+    get:
+      consumes:
+      - application/json
+      description: Access public content with user tracking (guest or authenticated)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+      summary: Get Tracked Content
+      tags:
+      - public
+  /users/me:
+    get:
+      consumes:
+      - application/json
+      description: Get the profile of the currently authenticated user with roles
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_user.UserProfileResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get Current User Profile
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Update the currently authenticated user's profile information
+      parameters:
+      - description: Profile update data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_user.UpdateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_user.UserProfileResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update User Profile
+      tags:
+      - users
+  /users/me/avatar:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload a new avatar image for the currently authenticated user
+      parameters:
+      - description: Avatar image file (max 5MB, JPEG/PNG/GIF/WebP)
+        in: formData
+        name: avatar
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/my-monolith_pkg_jsonutil.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_user.AvatarUploadResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/my-monolith_pkg_httperr.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Upload User Avatar
+      tags:
+      - users
+  /version:
+    get:
+      consumes:
+      - application/json
+      description: Get API version and build information
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Version
+      tags:
+      - system
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and JWT token from Keycloak.
+    in: header
+    name: Authorization
+    type: apiKey
+  GuestAuth:
+    description: Type "Bearer" followed by a space and guest token (get from POST
+      /guest/token).
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

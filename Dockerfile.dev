@@ -1,0 +1,59 @@
+# Dockerfile.dev - Development with auto-reload
+FROM golang:1.25-alpine
+
+WORKDIR /app
+
+# Install system dependencies (protobuf compiler)
+RUN apk add --no-cache protobuf protobuf-dev netcat-openbsd
+
+# Install Go tools: swag, CompileDaemon, and protoc plugins
+RUN go install github.com/swaggo/swag/cmd/swag@latest && \
+    go install github.com/githubnemo/CompileDaemon@latest && \
+    go install google.golang.org/protobuf/cmd/protoc-gen-go@latest && \
+    go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+
+# Copy go mod files
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Generate protobuf code (if proto files exist)
+RUN if [ -f "api/proto/fakegrpc/service.proto" ]; then \
+        echo "🔧 Generating protobuf code..." && \
+        cd api/proto/fakegrpc && \
+        protoc --go_out=../../../internal/modules/fakegrpc \
+               --go_opt=paths=source_relative \
+               --go-grpc_out=../../../internal/modules/fakegrpc \
+               --go-grpc_opt=paths=source_relative \
+               service.proto && \
+        echo "Protobuf code generated" && \
+        cd /app; \
+    else \
+        echo "No proto files found, skipping..."; \
+    fi
+
+# Generate swagger - scans entire internal directory recursively
+RUN swag init -g cmd/api/main.go \
+    --parseDependency \
+    --parseInternal \
+    -o api/swagger
+
+# Expose ports
+EXPOSE 8000
+EXPOSE 50051
+
+# Run with CompileDaemon - auto-reload on any .go file change
+# Added -polling and -polling-interval for better cross-platform compatibility
+# Added -exclude-dir to ignore swagger directory changes
+CMD CompileDaemon \
+    -build="protoc --proto_path=/app/api/proto/fakegrpc --go_out=/app/internal/modules/fakegrpc --go_opt=paths=source_relative --go-grpc_out=/app/internal/modules/fakegrpc --go-grpc_opt=paths=source_relative /app/api/proto/fakegrpc/service.proto && swag init -g cmd/api/main.go --parseDependency --parseInternal -o api/swagger && go build -o /tmp/app ./cmd/api" \
+    -command="/tmp/app" \
+    -pattern="(.+\.go|.+\.yml)$" \
+    -exclude-dir="api/swagger" \
+    -exclude-dir="internal/modules/fakegrpc" \
+    -polling \
+    -polling-interval=1000 \
+    -graceful-kill=true \
+    -log-prefix=false

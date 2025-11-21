@@ -1,0 +1,35 @@
+# Static configuration that doesn't change often and isn't secret.
+server:
+  port: 8000
+  grpc_port: 9090
+  read_timeout_seconds: 10
+  write_timeout_seconds: 10
+
+keycloak:
+  realm: "myrealm"
+  client_id: "my-go-app"
+
+# Default log level
+logger:
+  level: "debug"
+
+# These sections are placeholders.
+# They will be populated by Environment Variables from docker-compose.
+database:
+  host: ""
+  port: 5432
+  user: ""
+  password: ""
+  dbname: ""
+  sslmode: ""
+
+redis:
+  addr: ""
+  password: ""
+
+minio:
+  endpoint: ""
+  access_key: ""
+  secret_key: ""
+  bucket_name: ""
+  use_ssl: false
